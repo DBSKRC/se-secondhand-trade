@@ -122,6 +122,9 @@ class MarketTest(unittest.TestCase):
         stats = self.app.analytics.summary(self.seller, "mine")
         self.assertEqual(1, stats["completed"])
         self.assertEqual(1, stats["item_states"]["completed"])
+        admin_stats = self.app.analytics.summary(self.admin, "admin")
+        self.assertEqual(1, admin_stats["completed"])
+        self.assertEqual(0, admin_stats["valid_reservations"])
         self.assertEqual(
             0,
             self.app.analytics.summary(self.other, "mine")["items"],

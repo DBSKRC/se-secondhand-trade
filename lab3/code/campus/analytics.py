@@ -124,7 +124,7 @@ class Analytics(commands.Service):
             "reservations": sum(reservations.values()),
             "valid_reservations": sum(
                 count for state, count in reservations.items()
-                if state not in {"cancelled", "rejected"}
+                if state not in domain.CLOSED
             ),
             "reservation_states": reservations,
             "reports": report_total,

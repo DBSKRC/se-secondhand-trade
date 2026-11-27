@@ -10,7 +10,7 @@ const categories = {
   sports: "运动", other: "其他",
 };
 const conditions = {
-  new: "全新", "like-new": "几乎全新", good: "良好", fair: "有使用痕迹",
+  new: "全新未使用", "like-new": "近全新", good: "轻微使用痕迹", fair: "磨损较多",
 };
 const states = {
   draft: "草稿", review: "待审核", rejected: "审核驳回", published: "已发布",
@@ -34,6 +34,12 @@ async function api(action, data) {
   };
   const response = await fetch("/api/" + action, args);
   const result = await response.json();
+  if (response.status === 401) {
+    user = null;
+    account.textContent = "登录";
+    account.title = "登录";
+    if (window.CampusAndroid) window.CampusAndroid.syncSession("");
+  }
   if (!response.ok) throw new Error(result.error || "操作失败");
   return result;
 }
@@ -115,6 +121,8 @@ async function updateSession() {
   user = state.user;
   needsAdmin = state.needs_admin;
   account.textContent = user?.account || "登录";
+  account.title = account.textContent;
+  if (window.CampusAndroid) window.CampusAndroid.syncSession(user ? String(user.id) : "");
 }
 
 function navigate(page) {
@@ -134,7 +142,7 @@ function card(item, owned = false) {
   return `<button type="button" class="card" data-action="${action}" data-value="${item.id}">
     ${preview}<span class="card-text">
     <strong>${safe(item.title)}</strong>
-    <span class="price">¥${money(item.price_cents)}</span>
+    <span class="price">¥${money(item.price_cents).replace(/\.00$/, "")}</span>
     <span class="tag">${safe(owned ? states[item.state] : conditions[item.condition])}</span>
     </span></button>`;
 }
@@ -151,9 +159,9 @@ async function home() {
     <span>${search.page} / ${totalPages}</span>
     ${search.page < totalPages ? button("下一页", "page", search.page + 1) : ""}
     </div>`;
-  return `${heading("校园好物")}
+  return `<h1 class="sr-only">校园好物</h1>
     <form class="search" data-form="search">
-      <input type="search" name="keyword" aria-label="搜索商品" placeholder="搜教材、数码和日用闲置"
+      <input type="search" name="keyword" aria-label="搜索商品" placeholder="搜索闲置好物"
         value="${safe(search.keyword)}">
       <button type="submit" class="primary">搜索</button>${button("筛选", "filter")}
     </form>
@@ -248,7 +256,8 @@ async function myAccount() {
   if (!user) return heading("我的") + loginGate("登录后管理商品和交易。");
   const identity = `<div class="panel"><div class="identity">
     <strong>${safe(user.account)} · ${user.role === "admin" ? "管理员" : "普通用户"}</strong>
-    ${button("退出登录", "logout")}</div></div>`;
+    ${button("退出登录", "logout")}</div>
+    ${window.CampusAndroid ? `<div class="actions">${button("通知设置", "notification-settings")}</div>` : ""}</div>`;
   if (user.role === "admin") {
     const tools = [["商品审核", "review"], ["商品处置", "items"], ["举报处理", "reports"],
       ["交易争议", "disputes"], ["统计", "stats"], ["操作日志", "audit"]];
@@ -271,6 +280,8 @@ async function myAccount() {
 
 let minePage = 1;
 let moderationPage = 1;
+let moderationFilters = {};
+let auditPageNumber = 1;
 let statsFilters = {};
 let auditFilters = {};
 
@@ -291,15 +302,24 @@ async function adminPage(section) {
   if (user?.role !== "admin") return heading("管理工作台") + loginGate("请使用管理员账号。");
   if (section === "review" || section === "items") {
     const reviewing = section === "review";
-    const data = await api("search", {scope: "admin", state: reviewing ? "review" : "",
+    const data = await api("search", {...moderationFilters, scope: "admin",
+      state: reviewing ? "review" : moderationFilters.state || "",
       page: moderationPage});
+    const filters = `<form class="panel" data-form="moderation" data-review="${reviewing}">
+      <label>关键词<input name="keyword" value="${safe(moderationFilters.keyword)}"></label>
+      <label>分类<select name="category">${options(categories, moderationFilters.category, "全部")}</select></label>
+      ${reviewing ? "" : `<label>商品状态<select name="state">${options(Object.fromEntries(
+        Object.entries(states).slice(0, 9)), moderationFilters.state, "全部")}</select></label>`}
+      <div class="row"><label>最低价格<input name="min" inputmode="decimal" value="${safe(moderationFilters.min)}"></label>
+      <label>最高价格<input name="max" inputmode="decimal" value="${safe(moderationFilters.max)}"></label></div>
+      <button class="primary">查询商品</button></form>`;
     const pager = data.total > 16 ? `<div class="pager">
       ${moderationPage > 1 ? button("上一页", "moderation-page", moderationPage - 1) : ""}
       <span>${moderationPage} / ${Math.ceil(data.total / 16)}</span>
       ${moderationPage * 16 < data.total ? button("下一页", "moderation-page", moderationPage + 1) : ""}
       </div>` : "";
     return heading(reviewing ? "商品审核" : "商品处置") +
-      `<div class="stack">${data.items.length ? inspectCards(data.items, reviewing)
+      `<div class="stack">${filters}${data.items.length ? inspectCards(data.items, reviewing)
         : empty("没有匹配的商品")}${pager}</div>`;
   }
   if (section === "reports") {
@@ -348,26 +368,40 @@ async function statistics() {
 }
 
 async function auditPage() {
-  const records = await api("audit", auditFilters);
+  const pageSize = 20;
+  const batch = await api("audit", {...auditFilters, limit: pageSize + 1,
+    offset: (auditPageNumber - 1) * pageSize});
+  const records = batch.slice(0, pageSize);
+  const entities = {account: "账号", item: "商品", reservation: "预约", report: "举报", dispute: "争议"};
+  const pager = `<div class="pager">
+    ${auditPageNumber > 1 ? button("上一页", "audit-page", auditPageNumber - 1) : ""}
+    <span>第 ${auditPageNumber} 页</span>
+    ${batch.length > pageSize ? button("下一页", "audit-page", auditPageNumber + 1) : ""}</div>`;
   return `${heading("操作日志", "日期按 UTC 筛选")}<div class="stack">
     <form class="panel" data-form="audit">${dates(auditFilters)}
       <label>操作者账号<input name="actor" value="${safe(auditFilters.actor)}"></label>
       <label>操作类型<input name="action" placeholder="如 review 或 reserve" value="${safe(auditFilters.action)}"></label>
+      <label>对象类型<select name="entity">${options(entities, auditFilters.entity, "全部")}</select></label>
       <label>结果<select name="outcome">${options({ok: "成功", denied: "拒绝"}, auditFilters.outcome, "全部")}</select></label>
       <button class="primary">查询</button></form>
     ${records.length ? records.map(record => `<article class="entry">
       <strong>${safe(record.action)} · ${record.outcome === "ok" ? "成功" : "拒绝"}</strong>
-      <p>${safe(record.account || "系统")} · ${safe(record.entity)} #${safe(record.entity_id)}</p>
+      <p>${safe(record.account || "系统")} · ${safe(entities[record.entity] || record.entity)} #${safe(record.entity_id)}</p>
+      ${record.before_state || record.after_state ? `<p class="tag">${safe(states[record.before_state] || record.before_state || "—")}
+        → ${safe(record.entity === "reservation" && record.after_state === "rejected" ? "已拒绝"
+          : states[record.after_state] || record.after_state || "—")}</p>` : ""}
       <p class="tag">${safe(date(record.created_at))} ${safe(record.detail)}</p>
-    </article>`).join("") : empty("暂无日志")}</div>`;
+    </article>`).join("") : empty("暂无日志")}${pager}</div>`;
 }
 
 async function render() {
   const view = ++requestedView;
   const [page, id] = (location.hash.slice(1) || "home").split("/");
+  if (page === "trades" && ["buy", "sell"].includes(id)) tradeSide = id;
   const activePage = page === "admin" || page === "edit" ? "account" : page;
-  for (const link of document.querySelectorAll("nav a")) {
-    const current = link.getAttribute("href") === "#" + activePage;
+  document.body.classList.toggle("inner-page", page !== "home");
+  for (const link of document.querySelectorAll("nav button")) {
+    const current = link.dataset.value === activePage;
     link.classList.toggle("active", current);
     if (current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -386,6 +420,9 @@ async function render() {
     } else html = empty("页面不存在");
     if (view === requestedView) {
       content.innerHTML = html;
+      content.classList.remove("page-enter");
+      void content.offsetWidth;
+      content.classList.add("page-enter");
       window.scrollTo(0, 0);
     }
   } catch (error) {
@@ -457,6 +494,8 @@ function resolveDialog(id) {
 }
 
 const actions = {
+  "notification-settings": () => window.CampusAndroid?.notificationSettings(),
+  navigate,
   account: () => user ? navigate("account") : authDialog("login"),
   dismiss: () => modal.close(),
   login: () => authDialog("login"),
@@ -465,9 +504,10 @@ const actions = {
   publish: () => navigate("publish"),
   open: id => navigate("item/" + id),
   edit: id => navigate("edit/" + id),
-  admin: section => { moderationPage = 1; navigate("admin/" + section); },
+  admin: section => { moderationPage = 1; auditPageNumber = 1; navigate("admin/" + section); },
   "mine-page": page => { minePage = Number(page); render(); },
   "moderation-page": page => { moderationPage = Number(page); render(); },
+  "audit-page": page => { auditPageNumber = Number(page); render(); },
   category: value => { search.category = value; search.page = 1; render(); },
   page: value => { search.page = Number(value); render(); },
   filter: filterDialog,
@@ -573,7 +613,17 @@ content.addEventListener("submit", async event => {
       statsFilters = Object.fromEntries(data);
       await render();
     } else if (form.dataset.form === "audit") {
-      auditFilters = Object.fromEntries(data);
+      const filters = Object.fromEntries(data);
+      await api("audit", {...filters, limit: 1});
+      auditFilters = filters;
+      auditPageNumber = 1;
+      await render();
+    } else if (form.dataset.form === "moderation") {
+      const filters = Object.fromEntries(data);
+      await api("search", {...filters, scope: "admin", page: 1,
+        state: form.dataset.review === "true" ? "review" : filters.state || ""});
+      moderationFilters = filters;
+      moderationPage = 1;
       await render();
     }
   } catch (error) {
@@ -584,6 +634,33 @@ content.addEventListener("submit", async event => {
 });
 
 window.addEventListener("hashchange", render);
+async function refreshOnReturn() {
+  const [page] = (location.hash.slice(1) || "home").split("/");
+  if (modal.open || content.querySelector('form[data-dirty="true"]')
+      || !["home", "trades", "account", "admin"].includes(page)) return;
+  try {
+    await updateSession();
+    await render();
+  } catch (error) {
+    shout("刷新失败，请检查电脑连接后重试");
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshOnReturn();
+});
+window.addEventListener("campus-resume", refreshOnReturn);
+content.addEventListener("input", event => {
+  if (event.target.form) event.target.form.dataset.dirty = "true";
+});
 updateSession().then(render).catch(() => {
   content.innerHTML = empty("无法连接电脑上的校园拾光服务，请确认后端已启动后重新打开。");
+});
+
+document.addEventListener("click", event => {
+  if (event.target.closest("button") && window.CampusAndroid) {
+    window.CampusAndroid.feedback();
+  }
+}, true);
+document.addEventListener("dragstart", event => {
+  if (event.target.closest("button, .photo")) event.preventDefault();
 });

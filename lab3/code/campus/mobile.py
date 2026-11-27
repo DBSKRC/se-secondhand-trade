@@ -67,6 +67,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._respond(result)
         except (ValueError, UnicodeError):
             self._json(400, {"error": "请求数据无效或过大"})
+        except domain.AuthenticationError as error:
+            self._json(401, {"error": str(error)})
         except domain.RuleError as error:
             self._json(409, {"error": str(error)})
         except (OSError, sqlite3.Error):

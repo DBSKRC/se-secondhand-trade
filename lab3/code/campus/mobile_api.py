@@ -43,6 +43,7 @@ class Api:
             "opinion": self.opinion,
             "stats": self.stats,
             "audit": self.audit,
+            "notifications": self.notifications,
         }
 
     def call(self, token, action, data):
@@ -67,6 +68,61 @@ class Api:
                 except domain.RuleError:
                     pass
             return {"user": user, "needs_admin": admin is None}
+
+    def notifications(self, token, data):
+        """Read only incoming events for this authenticated account."""
+        after = data.get("after", -1)
+        if (not isinstance(after, int) or isinstance(after, bool)
+                or not -1 <= after <= 9_223_372_036_854_775_807):
+            raise domain.RuleError("通知游标须为有效整数")
+        with self.database.snapshot() as connection:
+            user = auth.identify(connection, token, self.database.now())
+            latest = connection.execute(
+                "SELECT COALESCE(MAX(id), 0) FROM audit",
+            ).fetchone()[0]
+            if after < 0:
+                return {"cursor": latest, "events": []}
+            rows = connection.execute(
+                """
+                SELECT a.*, i.title, i.seller_id, r.buyer_id
+                FROM audit a
+                LEFT JOIN reservations r
+                  ON a.entity = 'reservation' AND r.id = a.entity_id
+                JOIN items i ON i.id = CASE WHEN a.entity = 'reservation'
+                  THEN r.item_id ELSE a.entity_id END
+                WHERE a.id > ? AND a.id <= ? AND a.outcome = 'ok'
+                  AND (a.actor_id IS NULL OR a.actor_id != ?)
+                  AND ((a.entity = 'reservation'
+                    AND (r.buyer_id = ? OR i.seller_id = ?))
+                    OR (a.entity = 'item' AND a.action = 'review'
+                      AND i.seller_id = ?))
+                ORDER BY a.id LIMIT 50
+                """,
+                (after, latest, user['id'], user['id'], user['id'], user['id']),
+            ).fetchall()
+            labels = {
+                'reserve': '收到新的商品预约', 'accept': '卖家已接受预约',
+                'cancel': '买家已取消预约', 'reject': '卖家已拒绝预约',
+                'deliver': '卖家已交付，请确认收货',
+                'complete': '买家已确认，交易完成',
+                'dispute': '买家提出交易争议', 'expire': '预约已超时取消',
+            }
+            events = []
+            for row in rows:
+                title = labels.get(row['action'])
+                route = ('trades/buy' if row['buyer_id'] == user['id']
+                         else 'trades/sell')
+                if row['action'] == 'review':
+                    title = ('商品审核通过' if row['after_state'] == 'published'
+                             else '商品审核未通过')
+                    route = f"edit/{row['entity_id']}"
+                if title:
+                    events.append({
+                        'id': row['id'], 'title': title,
+                        'body': row['title'], 'route': route,
+                    })
+            cursor = rows[-1]['id'] if len(rows) == 50 else latest
+            return {"cursor": cursor, "events": events}
 
     def register(self, _token, data):
         """Create a member."""
@@ -230,6 +286,8 @@ class Api:
             token, start=_day(data, "start"), end=_day(data, "end"),
             actor=_text(data, "actor"), action=_text(data, "action"),
             entity=_text(data, "entity"), outcome=_text(data, "outcome"),
+            limit=_integer(data, "limit", 100),
+            offset=_integer(data, "offset", 0),
         )
 
 

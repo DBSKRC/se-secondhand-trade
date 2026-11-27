@@ -32,7 +32,7 @@ function Invoke-Step($Executable, [string[]]$Arguments) {
 
 $classes = Join-Path $build 'classes'
 New-Item -ItemType Directory -Force -Path $classes | Out-Null
-$java = Join-Path $project 'src/edu/campus/marketplace/MainActivity.java'
+$java = @(Get-ChildItem (Join-Path $project 'src') -Recurse -Filter '*.java' | Select-Object -ExpandProperty FullName)
 $compiled = Join-Path $build 'resources.zip'
 $unsigned = Join-Path $build 'resources.apk'
 $dex = Join-Path $build 'code.zip'
@@ -48,9 +48,9 @@ Invoke-Step (Join-Path $tools 'aapt2.exe') @(
     'link', '-I', $platform, '--manifest',
     (Join-Path $project 'AndroidManifest.xml'), '-o', $unsigned, $compiled
 )
-Invoke-Step (Join-Path $jdkBin 'javac.exe') @(
-    '--release', '8', '-encoding', 'UTF-8', '-classpath', $platform, '-d', $classes, $java
-)
+Invoke-Step (Join-Path $jdkBin 'javac.exe') (@(
+    '--release', '8', '-encoding', 'UTF-8', '-classpath', $platform, '-d', $classes
+) + $java)
 $classFiles = @(Get-ChildItem -LiteralPath $classes -Recurse -Filter '*.class' |
     Select-Object -ExpandProperty FullName)
 # Call the SDK jars directly because cmd.exe can misread non-ASCII workspace paths.

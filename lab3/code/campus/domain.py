@@ -8,6 +8,10 @@ class RuleError(Exception):
     """A rejected operation with a message suitable for the caller."""
 
 
+class AuthenticationError(RuleError):
+    """The caller needs a current login session."""
+
+
 class Role(enum.StrEnum):
     """Account permissions."""
 

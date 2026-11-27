@@ -1,6 +1,12 @@
 package edu.campus.marketplace;
 
 import android.app.Activity;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.webkit.JavascriptInterface;
+import android.view.SoundEffectConstants;
+import android.view.HapticFeedbackConstants;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
@@ -46,6 +52,11 @@ public final class MainActivity extends Activity {
     errorView = makeErrorView();
     frame.addView(errorView, new FrameLayout.LayoutParams(-1, -1));
     setContentView(frame);
+    if (Build.VERSION.SDK_INT >= 33
+        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED) {
+      requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 2);
+    }
     connect();
   }
 
@@ -57,6 +68,11 @@ public final class MainActivity extends Activity {
     settings.setAllowContentAccess(true);
     settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     CookieManager.getInstance().setAcceptThirdPartyCookies(market, false);
+    market.addJavascriptInterface(new AndroidBridge(), "CampusAndroid");
+    market.setOnLongClickListener(view -> {
+      int type = market.getHitTestResult().getType();
+      return type != WebView.HitTestResult.EDIT_TEXT_TYPE;
+    });
     market.setWebViewClient(new WebViewClient() {
       @Override
       public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -158,7 +174,74 @@ public final class MainActivity extends Activity {
   private void connect() {
     errorView.setVisibility(View.GONE);
     market.setVisibility(View.VISIBLE);
-    market.loadUrl(MARKET_URL);
+    String route = getIntent().getStringExtra("route");
+    String recipient = getIntent().getStringExtra("recipient");
+    String current = getSharedPreferences("notifications", MODE_PRIVATE).getString("user", "");
+    if (route != null && current.equals(recipient)
+        && route.matches("(trades/(buy|sell)|edit/[0-9]+)")) {
+      market.loadUrl(MARKET_URL + "#" + route);
+    } else {
+      market.loadUrl(MARKET_URL);
+    }
+    getIntent().removeExtra("route");
+  }
+
+  /** Native feedback follows the phone's sound and haptic settings. */
+  public final class AndroidBridge {
+    @JavascriptInterface
+    public void notificationSettings() {
+      runOnUiThread(() -> startActivity(
+          new Intent(android.provider.Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+              .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())
+              .putExtra(android.provider.Settings.EXTRA_CHANNEL_ID,
+                  NotificationService.eventChannel(
+                      getSystemService(android.app.NotificationManager.class)))));
+    }
+
+    @JavascriptInterface
+    public void feedback() {
+      runOnUiThread(() -> {
+        market.playSoundEffect(SoundEffectConstants.CLICK);
+        market.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+      });
+    }
+
+    @JavascriptInterface
+    public void syncSession(String userId) {
+      runOnUiThread(() -> {
+        String cookie = CookieManager.getInstance().getCookie(MARKET_URL);
+        android.content.SharedPreferences prefs =
+            getSharedPreferences("notifications", MODE_PRIVATE);
+        String previous = prefs.getString("user", "");
+        if (!previous.equals(userId)) {
+          getSystemService(android.app.NotificationManager.class).cancelAll();
+        }
+        prefs.edit().putString("user", userId)
+            .putString("cookie", cookie == null ? "" : cookie).apply();
+        Intent service = new Intent(MainActivity.this, NotificationService.class);
+        if (userId.isEmpty()) {
+          stopService(service);
+        } else {
+          startForegroundService(service);
+        }
+      });
+    }
+  }
+
+  @Override
+  protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    setIntent(intent);
+    connect();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (market != null) {
+      market.evaluateJavascript(
+          "window.dispatchEvent(new Event('campus-resume'))", null);
+    }
   }
 
   @Override

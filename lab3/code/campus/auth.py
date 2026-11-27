@@ -100,7 +100,7 @@ class Accounts:
 def identify(connection, token, now, role=None):
     """Resolve a live session and optionally enforce a role."""
     if not token:
-        raise domain.RuleError("请先登录")
+        raise domain.AuthenticationError("请先登录")
     user = connection.execute(
         """
         SELECT u.id, u.account, u.role
@@ -110,7 +110,7 @@ def identify(connection, token, now, role=None):
         (_hash_token(token), now),
     ).fetchone()
     if user is None:
-        raise domain.RuleError("登录已失效，请重新登录")
+        raise domain.AuthenticationError("登录已失效，请重新登录")
     if role is not None and user["role"] != role:
         raise domain.RuleError("当前账号无权执行此操作")
     return user
