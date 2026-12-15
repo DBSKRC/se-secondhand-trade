@@ -1,7 +1,6 @@
 name: Campus Marketplace Tests
 
-# Run automatically when code is pushed or a pull request is opened.
-on: [push, pull_request, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch] # Push, PR or manual trigger.
 
 permissions:
   contents: read
@@ -13,15 +12,12 @@ jobs:
       run:
         working-directory: lab3/code
     steps:
-      # Check out the source committed by the triggering event.
-      - uses: actions/checkout@v4
-      # Select the same Python minor version as the local tests.
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v4 # Fetch the committed source.
+      - uses: actions/setup-python@v5 # Select the Python environment.
         with:
           python-version: '3.12'
-      # Install the project and pinned analysis/test dependencies.
       - name: Install dependencies
-        run: pip install -e . -r requirements-lab4.txt
+        run: pip install -e . -r requirements-lab4.txt # Pinned dependencies.
       # Include the existing suite, new unit/integration and fuzz tests.
       - name: Run all tests and enforce domain coverage
         run: >-

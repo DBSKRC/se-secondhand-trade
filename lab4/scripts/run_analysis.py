@@ -37,7 +37,7 @@ def main():
         name = f"test/results/{stage}-unit.txt"
         summary[name] = run(name, ["-m", "pytest", "-q", "--tb=short",
                                    "--import-mode=importlib",
-                                   "lab3/code/tests/test_lab4_unit.py"], env=env)
+                                   "lab4/test/before_cases.py"], env=env)
     path = ROOT / "lab4/test/results/before-exit-codes.json"
     path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 

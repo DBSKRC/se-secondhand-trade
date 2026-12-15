@@ -1,0 +1,281 @@
+tests	Set up job	﻿2026-12-15T02:57:19.9756464Z Current runner version: '2.338.2'
+tests	Set up job	2026-12-15T02:57:19.9776946Z ##[group]Runner Image Provisioner
+tests	Set up job	2026-12-15T02:57:19.9777721Z Hosted Compute Agent
+tests	Set up job	2026-12-15T02:57:19.9778403Z Version: 20261111.635
+tests	Set up job	2026-12-15T02:57:19.9778913Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+tests	Set up job	2026-12-15T02:57:19.9779594Z Build Date: 2026-11-11T01:49:01Z
+tests	Set up job	2026-12-15T02:57:19.9780159Z Worker ID: {6c59c656-d8bd-4eaf-bda7-7a78083fb8db}
+tests	Set up job	2026-12-15T02:57:19.9780766Z Region: westus3
+tests	Set up job	2026-12-15T02:57:19.9781269Z Cloud: Azure
+tests	Set up job	2026-12-15T02:57:19.9781714Z ##[endgroup]
+tests	Set up job	2026-12-15T02:57:19.9782850Z ##[group]Operating System
+tests	Set up job	2026-12-15T02:57:19.9783371Z Ubuntu
+tests	Set up job	2026-12-15T02:57:19.9783855Z 26.04.1
+tests	Set up job	2026-12-15T02:57:19.9784315Z LTS
+tests	Set up job	2026-12-15T02:57:19.9784739Z ##[endgroup]
+tests	Set up job	2026-12-15T02:57:19.9785273Z ##[group]Runner Image
+tests	Set up job	2026-12-15T02:57:19.9785772Z Image: ubuntu-26.04
+tests	Set up job	2026-12-15T02:57:19.9786233Z Version: 20261129.15.1
+tests	Set up job	2026-12-15T02:57:19.9787170Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+tests	Set up job	2026-12-15T02:57:19.9788737Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+tests	Set up job	2026-12-15T02:57:19.9789533Z ##[endgroup]
+tests	Set up job	2026-12-15T02:57:19.9790598Z ##[group]GITHUB_TOKEN Permissions
+tests	Set up job	2026-12-15T02:57:19.9792234Z Contents: read
+tests	Set up job	2026-12-15T02:57:19.9793174Z Metadata: read
+tests	Set up job	2026-12-15T02:57:19.9793666Z ##[endgroup]
+tests	Set up job	2026-12-15T02:57:19.9795325Z Secret source: Actions
+tests	Set up job	2026-12-15T02:57:19.9796138Z Cache mode: write
+tests	Set up job	2026-12-15T02:57:19.9796738Z Prepare workflow directory
+tests	Set up job	2026-12-15T02:57:20.0131203Z Prepare all required actions
+tests	Set up job	2026-12-15T02:57:20.0207291Z Getting action download info
+tests	Set up job	2026-12-15T02:57:20.4202407Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+tests	Set up job	2026-12-15T02:57:20.5722071Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+tests	Set up job	2026-12-15T02:57:20.7229099Z Complete job name: tests
+tests	Run actions/checkout@v4	﻿2026-12-15T02:57:20.7891610Z ##[group]Run actions/checkout@v4
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7892325Z with:
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7892710Z   repository: DBSKRC/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7895788Z   token: ***
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7896148Z   ssh-strict: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7896513Z   ssh-user: git
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7896886Z   persist-credentials: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7897277Z   clean: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7897638Z   sparse-checkout-cone-mode: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7898223Z   fetch-depth: 1
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7898574Z   fetch-tags: false
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7898938Z   show-progress: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7899307Z   lfs: false
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7899645Z   submodules: false
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7900006Z   set-safe-directory: true
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7900416Z   allow-unsafe-pr-checkout: false
+tests	Run actions/checkout@v4	2026-12-15T02:57:20.7901004Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0505148Z Syncing repository: DBSKRC/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0507237Z ##[group]Getting Git version info
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0508391Z Working directory is '/home/runner/work/se-secondhand-trade/se-secondhand-trade'
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0519111Z [command]/usr/bin/git version
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0558427Z git version 2.56.1
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0581282Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0595472Z Temporarily overriding HOME='/home/runner/work/_temp/856cd52f-2927-4d85-88ce-f318ab69718c' before making global git config changes
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0597472Z Adding repository directory to the temporary git global config as a safe directory
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0601920Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/se-secondhand-trade/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0663730Z Deleting the contents of '/home/runner/work/se-secondhand-trade/se-secondhand-trade'
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0667201Z ##[group]Initializing the repository
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.0672322Z [command]/usr/bin/git init /home/runner/work/se-secondhand-trade/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1062238Z hint: Using 'master' as the name for the initial branch. This default branch name
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1064104Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1065388Z hint: to use in all of your new repositories, which will suppress this warning,
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1066331Z hint: call:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1066874Z hint:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1067551Z hint: 	git config --global init.defaultBranch <name>
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1068466Z hint:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1069285Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1070510Z hint: 'development'. The just-created branch can be renamed via this command:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1071484Z hint:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1072049Z hint: 	git branch -m <name>
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1072686Z hint:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1073507Z hint: Disable this message with "git config set advice.defaultBranchName false"
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1080134Z Initialized empty Git repository in /home/runner/work/se-secondhand-trade/se-secondhand-trade/.git/
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1091509Z [command]/usr/bin/git remote add origin https://github.com/DBSKRC/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1145557Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1146576Z ##[group]Disabling automatic garbage collection
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1149183Z [command]/usr/bin/git config --local gc.auto 0
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1180579Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1181559Z ##[group]Setting up auth
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1186928Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1220942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1727573Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1758463Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.1994450Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.2025755Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.2264443Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.2300772Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.2301437Z ##[group]Fetching the repository
+tests	Run actions/checkout@v4	2026-12-15T02:57:21.2310123Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +70b761ebdfd8b72e758997843e8389503703d96f:refs/remotes/origin/lab4
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4403764Z From https://github.com/DBSKRC/se-secondhand-trade
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4406029Z  * [new ref]         70b761ebdfd8b72e758997843e8389503703d96f -> origin/lab4
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4411201Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4412672Z ##[group]Determining the checkout info
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4414390Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4416978Z [command]/usr/bin/git sparse-checkout disable
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4469310Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4498732Z ##[group]Checking out the ref
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.4503136Z [command]/usr/bin/git checkout --progress --force -B lab4 refs/remotes/origin/lab4
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.5673555Z Switched to a new branch 'lab4'
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.5676186Z branch 'lab4' set up to track 'origin/lab4'.
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.5693842Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.6651383Z [command]/usr/bin/git log -1 --format=%H
+tests	Run actions/checkout@v4	2026-12-15T02:57:22.6679816Z 70b761ebdfd8b72e758997843e8389503703d96f
+tests	Run actions/setup-python@v5	﻿2026-12-15T02:57:22.6913346Z ##[group]Run actions/setup-python@v5
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6913692Z with:
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6913898Z   python-version: 3.12
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6914129Z   check-latest: false
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6916166Z   token: ***
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6916383Z   update-environment: true
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6916786Z   allow-prereleases: false
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6917019Z   freethreaded: false
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.6917236Z ##[endgroup]
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.8053055Z ##[group]Installed versions
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.8235077Z (node:2212) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.8235741Z (Use `node --trace-deprecation ...` to show where the warning was created)
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.8236444Z Successfully set up CPython (3.12.16)
+tests	Run actions/setup-python@v5	2026-12-15T02:57:22.8237043Z ##[endgroup]
+tests	Install dependencies	﻿2026-12-15T02:57:22.8343061Z ##[group]Run pip install -e . -r requirements-lab4.txt
+tests	Install dependencies	2026-12-15T02:57:22.8343587Z ^[[36;1mpip install -e . -r requirements-lab4.txt^[[0m
+tests	Install dependencies	2026-12-15T02:57:22.8385912Z shell: /usr/bin/bash -e {0}
+tests	Install dependencies	2026-12-15T02:57:22.8386203Z env:
+tests	Install dependencies	2026-12-15T02:57:22.8386474Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Install dependencies	2026-12-15T02:57:22.8386886Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Install dependencies	2026-12-15T02:57:22.8387287Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Install dependencies	2026-12-15T02:57:22.8387643Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Install dependencies	2026-12-15T02:57:22.8387988Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Install dependencies	2026-12-15T02:57:22.8388755Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Install dependencies	2026-12-15T02:57:22.8389064Z ##[endgroup]
+tests	Install dependencies	2026-12-15T02:57:24.6481254Z Obtaining file:///home/runner/work/se-secondhand-trade/se-secondhand-trade/lab3/code
+tests	Install dependencies	2026-12-15T02:57:24.6493375Z   Installing build dependencies: started
+tests	Install dependencies	2026-12-15T02:57:25.3545606Z   Installing build dependencies: finished with status 'done'
+tests	Install dependencies	2026-12-15T02:57:25.3550619Z   Checking if build backend supports build_editable: started
+tests	Install dependencies	2026-12-15T02:57:25.6897000Z   Checking if build backend supports build_editable: finished with status 'done'
+tests	Install dependencies	2026-12-15T02:57:25.6903357Z   Getting requirements to build editable: started
+tests	Install dependencies	2026-12-15T02:57:25.9624089Z   Getting requirements to build editable: finished with status 'done'
+tests	Install dependencies	2026-12-15T02:57:25.9631826Z   Preparing editable metadata (pyproject.toml): started
+tests	Install dependencies	2026-12-15T02:57:26.1104343Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+tests	Install dependencies	2026-12-15T02:57:26.1761772Z Collecting pylint==4.1.4 (from -r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:26.2139219Z   Downloading pylint-4.1.4-py3-none-any.whl.metadata (12 kB)
+tests	Install dependencies	2026-12-15T02:57:26.2362841Z Collecting bandit==1.8.3 (from -r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:26.2466086Z   Downloading bandit-1.8.3-py3-none-any.whl.metadata (7.0 kB)
+tests	Install dependencies	2026-12-15T02:57:26.2881341Z Collecting pytest==8.3.5 (from -r requirements-lab4.txt (line 3))
+tests	Install dependencies	2026-12-15T02:57:26.2977777Z   Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+tests	Install dependencies	2026-12-15T02:57:26.3163176Z Collecting pytest-cov==6.1.1 (from -r requirements-lab4.txt (line 4))
+tests	Install dependencies	2026-12-15T02:57:26.3268445Z   Downloading pytest_cov-6.1.1-py3-none-any.whl.metadata (28 kB)
+tests	Install dependencies	2026-12-15T02:57:26.6678722Z Collecting coverage==7.18.0 (from -r requirements-lab4.txt (line 5))
+tests	Install dependencies	2026-12-15T02:57:26.6777225Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+tests	Install dependencies	2026-12-15T02:57:27.0804955Z Collecting hypothesis==6.131.9 (from -r requirements-lab4.txt (line 6))
+tests	Install dependencies	2026-12-15T02:57:27.0920965Z   Downloading hypothesis-6.131.9-py3-none-any.whl.metadata (5.6 kB)
+tests	Install dependencies	2026-12-15T02:57:27.1217295Z Collecting astroid<=4.4,>=4.3.4 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.1342429Z   Downloading astroid-4.4.0-py3-none-any.whl.metadata (4.3 kB)
+tests	Install dependencies	2026-12-15T02:57:27.1847089Z Collecting dill>=0.3.6 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.1955313Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+tests	Install dependencies	2026-12-15T02:57:27.2825373Z Collecting isort!=5.13,<10,>=5 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.2922032Z   Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+tests	Install dependencies	2026-12-15T02:57:27.3103734Z Collecting mccabe<0.8,>=0.6 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.3201410Z   Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+tests	Install dependencies	2026-12-15T02:57:27.3629784Z Collecting platformdirs>=2.2 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.3725109Z   Downloading platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+tests	Install dependencies	2026-12-15T02:57:27.4014726Z Collecting tomlkit>=0.10.1 (from pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.4118609Z   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+tests	Install dependencies	2026-12-15T02:57:27.4562022Z Collecting PyYAML>=5.3.1 (from bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.4659314Z   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+tests	Install dependencies	2026-12-15T02:57:27.4894556Z Collecting stevedore>=1.20.0 (from bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.4990435Z   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+tests	Install dependencies	2026-12-15T02:57:27.5411470Z Collecting rich (from bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.5512009Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+tests	Install dependencies	2026-12-15T02:57:27.5705129Z Collecting iniconfig (from pytest==8.3.5->-r requirements-lab4.txt (line 3))
+tests	Install dependencies	2026-12-15T02:57:27.5800066Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+tests	Install dependencies	2026-12-15T02:57:27.6103946Z Collecting packaging (from pytest==8.3.5->-r requirements-lab4.txt (line 3))
+tests	Install dependencies	2026-12-15T02:57:27.6198892Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+tests	Install dependencies	2026-12-15T02:57:27.6416571Z Collecting pluggy<2,>=1.5 (from pytest==8.3.5->-r requirements-lab4.txt (line 3))
+tests	Install dependencies	2026-12-15T02:57:27.6512506Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+tests	Install dependencies	2026-12-15T02:57:27.6723462Z Collecting attrs>=22.2.0 (from hypothesis==6.131.9->-r requirements-lab4.txt (line 6))
+tests	Install dependencies	2026-12-15T02:57:27.6821386Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+tests	Install dependencies	2026-12-15T02:57:27.7014011Z Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis==6.131.9->-r requirements-lab4.txt (line 6))
+tests	Install dependencies	2026-12-15T02:57:27.7108710Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+tests	Install dependencies	2026-12-15T02:57:27.7286104Z Collecting mypy-extensions>=1.1.0 (from isort!=5.13,<10,>=5->pylint==4.1.4->-r requirements-lab4.txt (line 1))
+tests	Install dependencies	2026-12-15T02:57:27.7382815Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+tests	Install dependencies	2026-12-15T02:57:27.7590134Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.7685643Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+tests	Install dependencies	2026-12-15T02:57:27.7895162Z Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.7992432Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+tests	Install dependencies	2026-12-15T02:57:27.9008961Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.8.3->-r requirements-lab4.txt (line 2))
+tests	Install dependencies	2026-12-15T02:57:27.9103303Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+tests	Install dependencies	2026-12-15T02:57:27.9252273Z Downloading pylint-4.1.4-py3-none-any.whl (591 kB)
+tests	Install dependencies	2026-12-15T02:57:27.9581044Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 591.7/591.7 kB 28.7 MB/s  0:00:00
+tests	Install dependencies	2026-12-15T02:57:27.9684169Z Downloading bandit-1.8.3-py3-none-any.whl (129 kB)
+tests	Install dependencies	2026-12-15T02:57:27.9807822Z Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+tests	Install dependencies	2026-12-15T02:57:27.9950048Z Downloading pytest_cov-6.1.1-py3-none-any.whl (23 kB)
+tests	Install dependencies	2026-12-15T02:57:28.0071903Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+tests	Install dependencies	2026-12-15T02:57:28.0201341Z Downloading hypothesis-6.131.9-py3-none-any.whl (499 kB)
+tests	Install dependencies	2026-12-15T02:57:28.0349665Z Downloading astroid-4.4.0-py3-none-any.whl (303 kB)
+tests	Install dependencies	2026-12-15T02:57:28.0475388Z Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+tests	Install dependencies	2026-12-15T02:57:28.1162579Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 21.3 MB/s  0:00:00
+tests	Install dependencies	2026-12-15T02:57:28.1259758Z Downloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1370456Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1482972Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1595322Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1712810Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1826251Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+tests	Install dependencies	2026-12-15T02:57:28.1939832Z Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2053129Z Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2103344Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 177.0 MB/s  0:00:00
+tests	Install dependencies	2026-12-15T02:57:28.2197288Z Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2312076Z Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2426250Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2538339Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2654634Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+tests	Install dependencies	2026-12-15T02:57:28.2772912Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+tests	Install dependencies	2026-12-15T02:57:28.2880745Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 111.4 MB/s  0:00:00
+tests	Install dependencies	2026-12-15T02:57:28.2976298Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+tests	Install dependencies	2026-12-15T02:57:28.3092171Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+tests	Install dependencies	2026-12-15T02:57:28.3598306Z Building wheels for collected packages: campus-secondhand
+tests	Install dependencies	2026-12-15T02:57:28.3604681Z   Building editable for campus-secondhand (pyproject.toml): started
+tests	Install dependencies	2026-12-15T02:57:28.5257737Z   Building editable for campus-secondhand (pyproject.toml): finished with status 'done'
+tests	Install dependencies	2026-12-15T02:57:28.5264270Z   /tmp/pip-build-env-ussw842l/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+tests	Install dependencies	2026-12-15T02:57:28.5265035Z   !!
+tests	Install dependencies	2026-12-15T02:57:28.5265249Z   
+tests	Install dependencies	2026-12-15T02:57:28.5265531Z           ********************************************************************************
+tests	Install dependencies	2026-12-15T02:57:28.5266013Z           Please be careful with folders in your working directory with the same
+tests	Install dependencies	2026-12-15T02:57:28.5266534Z           name as your package as they may take precedence during imports.
+tests	Install dependencies	2026-12-15T02:57:28.5267025Z           ********************************************************************************
+tests	Install dependencies	2026-12-15T02:57:28.5267381Z   
+tests	Install dependencies	2026-12-15T02:57:28.5267585Z   !!
+tests	Install dependencies	2026-12-15T02:57:28.5267828Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+tests	Install dependencies	2026-12-15T02:57:28.5268622Z   Created wheel for campus-secondhand: filename=campus_secondhand-0.1.0-0.editable-py3-none-any.whl size=3158 sha256=cbb16d529cc4ded515df18ee279f0ee88cd1788fec7b55def974544425e76123
+tests	Install dependencies	2026-12-15T02:57:28.5269512Z   Stored in directory: /tmp/pip-ephem-wheel-cache-q4b4ooos/wheels/3e/9a/e7/e82f8c834b226261d547d5950119000962f42c2d859505a8a7
+tests	Install dependencies	2026-12-15T02:57:28.5281546Z Successfully built campus-secondhand
+tests	Install dependencies	2026-12-15T02:57:28.5678489Z Installing collected packages: sortedcontainers, tomlkit, stevedore, PyYAML, pygments, pluggy, platformdirs, packaging, mypy-extensions, mdurl, mccabe, iniconfig, dill, coverage, campus-secondhand, attrs, astroid, pytest, markdown-it-py, isort, hypothesis, rich, pytest-cov, pylint, bandit
+tests	Install dependencies	2026-12-15T02:57:31.7914298Z 
+tests	Install dependencies	2026-12-15T02:57:31.7935152Z Successfully installed PyYAML-6.0.5 astroid-4.4.0 attrs-26.1.0 bandit-1.8.3 campus-secondhand-0.1.0 coverage-7.18.0 dill-0.4.1 hypothesis-6.131.9 iniconfig-2.3.1 isort-9.0.2 markdown-it-py-4.3.0 mccabe-0.7.0 mdurl-0.1.2 mypy-extensions-1.2.0 packaging-26.4 platformdirs-4.15.1 pluggy-1.7.0 pygments-2.21.0 pylint-4.1.4 pytest-8.3.5 pytest-cov-6.1.1 rich-15.0.0 sortedcontainers-2.4.0 stevedore-5.10.0 tomlkit-0.15.3
+tests	Install dependencies	2026-12-15T02:57:31.7942543Z 
+tests	Install dependencies	2026-12-15T02:57:31.7942816Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+tests	Install dependencies	2026-12-15T02:57:31.7943287Z [notice] To update, run: pip install --upgrade pip
+tests	Run all tests and enforce domain coverage	﻿2026-12-15T02:57:31.9103486Z ##[group]Run python -m pytest tests -q --junitxml=results.xml --cov=campus.domain --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=80
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9104338Z ^[[36;1mpython -m pytest tests -q --junitxml=results.xml --cov=campus.domain --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=80^[[0m
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9136185Z shell: /usr/bin/bash -e {0}
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9136394Z env:
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9136620Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9136973Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9137300Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9137594Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9137907Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9138291Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:31.9138544Z ##[endgroup]
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3397521Z ......................................................................   [100%]
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3398526Z - generated xml file: /home/runner/work/se-secondhand-trade/se-secondhand-trade/lab3/code/results.xml -
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3399265Z ================================ tests coverage ================================
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3399822Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3400192Z 
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3400357Z Name               Stmts   Miss Branch BrPart  Cover   Missing
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3400768Z --------------------------------------------------------------
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3401179Z campus/domain.py      57      0     10      0   100%
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3401623Z --------------------------------------------------------------
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3401991Z TOTAL                 57      0     10      0   100%
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3402338Z Coverage XML written to file coverage.xml
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3402748Z Required test coverage of 80% reached. Total coverage: 100.00%
+tests	Run all tests and enforce domain coverage	2026-12-15T02:57:49.3403127Z 70 passed in 16.77s
+tests	Post Run actions/setup-python@v5	﻿2026-12-15T02:57:49.4010365Z Post job cleanup.
+tests	Post Run actions/setup-python@v5	2026-12-15T02:57:49.4985762Z (node:2367) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+tests	Post Run actions/setup-python@v5	2026-12-15T02:57:49.4986400Z (Use `node --trace-deprecation ...` to show where the warning was created)
+tests	Post Run actions/checkout@v4	﻿2026-12-15T02:57:49.5129993Z Post job cleanup.
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.5880300Z [command]/usr/bin/git version
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.5931047Z git version 2.56.1
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.5960690Z Temporarily overriding HOME='/home/runner/work/_temp/109eb654-2c51-4968-8d08-acec226b9a9d' before making global git config changes
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.5961781Z Adding repository directory to the temporary git global config as a safe directory
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.5964892Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/se-secondhand-trade/se-secondhand-trade
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6000100Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6031564Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6316022Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6350517Z http.https://github.com/.extraheader
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6372187Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6390176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6669388Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tests	Post Run actions/checkout@v4	2026-12-15T02:57:49.6705443Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tests	Complete job	﻿2026-12-15T02:57:49.7189812Z Cleaning up orphan processes
+tests	Complete job	2026-12-15T02:57:49.7601363Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

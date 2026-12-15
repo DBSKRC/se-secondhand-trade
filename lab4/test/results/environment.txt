@@ -1,0 +1,31 @@
+3.12.9 (main, Feb 13 2025, 09:16:23)  [GCC UCRT 14.2.0 64 bit (AMD64)]
+astroid==4.3.4
+attrs==26.1.0
+bandit==1.8.3
+build==1.6.1
+campus-secondhand @ file:///D:/Downloads/%E8%BD%AF%E5%B7%A5_2/%E5%AE%9E%E9%AA%8C%E4%B8%89_%E5%B7%A5%E4%BD%9C%E5%8C%BA/lab3/code/build/dist/campus_secondhand-0.1.0-py3-none-any.whl#sha256=520cc3d811e26f956ce3bb7767e8baeb25dcf84135cb97dc9eba9f91fe6d307f
+colorama==0.4.6
+coverage==7.18.0
+dill==0.4.1
+hypothesis==6.131.9
+iniconfig==2.3.1
+isort==9.0.2
+markdown-it-py==4.3.0
+mccabe==0.7.0
+mdurl==0.1.2
+mypy_extensions==1.2.0
+packaging==26.3
+platformdirs==4.14.5
+pluggy==1.7.0
+Pygments==2.21.0
+pylint==4.1.4
+pyproject_hooks==1.3.3
+pytest==8.3.5
+pytest-cov==6.1.1
+PyYAML==6.0.5
+rich==15.0.0
+setuptools==84.2.1
+sortedcontainers==2.4.0
+stevedore==5.10.0
+tomlkit==0.15.2
+wheel==0.48.0

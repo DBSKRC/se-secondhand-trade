@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "31ffd94",
+  "planted_defects": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "natural_defects": [
+    "D4"
+  ],
+  "selected_findings": {
+    "Pylint": {
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_report_fraction": 0.0
+    },
+    "Bandit": {
+      "true_positive": 2,
+      "false_positive": 3,
+      "false_report_fraction": 0.6
+    },
+    "LLM": {
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_report_fraction": 0.0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+127.0.0.1 - - [15/Dec/2026 10:58:09] "POST /api/register HTTP/1.1" 400 -
+127.0.0.1 - - [15/Dec/2026 10:58:09] "GET /api/session HTTP/1.1" 200 -

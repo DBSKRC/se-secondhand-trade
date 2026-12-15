@@ -1,0 +1,31 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54366)
+Traceback (most recent call last):
+  File "D:\MSYS2\ucrt64\lib\python3.12\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "D:\MSYS2\ucrt64\lib\python3.12\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "D:\MSYS2\ucrt64\lib\python3.12\socketserver.py", line 766, in __init__
+    self.handle()
+  File "D:\MSYS2\ucrt64\lib\python3.12\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "D:\MSYS2\ucrt64\lib\python3.12\http\server.py", line 424, in handle_one_request
+    method()
+  File "D:\Downloads\软工_2\实验四_工作区\lab4\analyze\baseline\campus\mobile.py", line 65, in do_POST
+    data = self._body()
+           ^^^^^^^^^^^^
+  File "D:\Downloads\软工_2\实验四_工作区\lab4\analyze\baseline\campus\mobile.py", line 129, in _body
+    data = json.loads(self.rfile.read(size))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MSYS2\ucrt64\lib\python3.12\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MSYS2\ucrt64\lib\python3.12\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\MSYS2\ucrt64\lib\python3.12\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+----------------------------------------
+127.0.0.1 - - [15/Dec/2026 10:58:09] "GET /api/session HTTP/1.1" 200 -
