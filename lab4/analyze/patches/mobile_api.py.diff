@@ -1,0 +1,11 @@
+--- seeded/mobile_api.py
++++ fixed/mobile_api.py
+@@ -299,7 +299,7 @@
+ 
+ 
+ def _integer(data, key, default=None):
+-    value = data.get(field, default)
++    value = data.get(key, default)
+     if (not isinstance(value, int) or isinstance(value, bool)
+             or not 0 <= value <= 9_223_372_036_854_775_807):
+         raise domain.RuleError(f"字段 {key} 须为有效整数")

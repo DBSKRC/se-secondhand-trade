@@ -1,0 +1,425 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-15T02:50:51Z",
+  "metrics": {
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\__init__.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\__main__.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 71,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 2,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 5,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 147,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\auth.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 100,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\catalog.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 294,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\commands.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 22,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\domain.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 75,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\governance.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 166,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\interface.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 284,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\maintenance.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 106,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\mobile.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 176,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\mobile_api.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 299,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\output.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 131,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\storage.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 103,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\trades.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 193,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 2,
+      "CONFIDENCE.MEDIUM": 7,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 9,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 2168,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "48                 cx,\n49                 f\"\"\"\n50                 SELECT i.state, COUNT(*) FROM items AS i\n51                 WHERE {item_where} GROUP BY i.state\n52                 \"\"\",\n53                 item_args, domain.ItemState,\n",
+      "col_offset": 20,
+      "end_col_offset": 22,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 49,
+      "line_range": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "88         return connection.execute(\n89             f\"\"\"\n90             SELECT COUNT(*) FROM reservations AS r\n91             JOIN items AS i ON i.id = r.item_id WHERE {where}\n92             \"\"\",\n93             args,\n",
+      "col_offset": 16,
+      "end_col_offset": 54,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 89,
+      "line_range": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "105             connection,\n106             f\"\"\"\n107             SELECT r.state, COUNT(*) FROM reservations AS r\n108             JOIN items AS i ON i.id = r.item_id\n109             WHERE {where} GROUP BY r.state\n110             \"\"\",\n111             reservation_args, domain.ReservationState,\n",
+      "col_offset": 16,
+      "end_col_offset": 18,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py",
+      "issue_confidence": "LOW",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 106,
+      "line_range": [
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "116         report_total, handled = connection.execute(\n117             f\"\"\"\n118             SELECT COUNT(*), COUNT(p.handled_at) FROM reports AS p\n119             JOIN items AS i ON i.id = p.item_id WHERE {where}\n120             \"\"\",\n121             report_args,\n",
+      "col_offset": 16,
+      "end_col_offset": 54,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 117,
+      "line_range": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "153             rows = cx.execute(\n154                 f\"\"\"\n155                 SELECT a.*, u.account FROM audit AS a\n156                 LEFT JOIN users AS u ON u.id = a.actor_id\n157                 WHERE {where} ORDER BY a.id DESC LIMIT ? OFFSET ?\n158                 \"\"\",\n159                 (*args, limit, offset),\n",
+      "col_offset": 20,
+      "end_col_offset": 22,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\analytics.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 154,
+      "line_range": [
+        154,
+        155,
+        156,
+        157,
+        158
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "283             total = cx.execute(\n284                 f\"SELECT COUNT(*) FROM items WHERE {where}\", args,\n285             ).fetchone()[0]\n",
+      "col_offset": 18,
+      "end_col_offset": 51,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\catalog.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 284,
+      "line_range": [
+        284
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "286             rows = cx.execute(\n287                 f\"\"\"\n288                 SELECT id, seller_id, title, category, condition, price_cents,\n289                        state, version, created_at,\n290                        (SELECT MIN(im.position) FROM item_images AS im\n291                         WHERE im.item_id = items.id) AS cover_position\n292                 FROM items WHERE {where}\n293                 ORDER BY {orders[sort]} LIMIT ? OFFSET ?\n294                 \"\"\",\n295                 (*args, size, (page - 1) * size),\n",
+      "col_offset": 20,
+      "end_col_offset": 33,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\catalog.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 287,
+      "line_range": [
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "90     row = connection.execute(\n91         f\"SELECT * FROM {table} WHERE id = ?\", (entity_id,),\n92     ).fetchone()\n",
+      "col_offset": 10,
+      "end_col_offset": 24,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\storage.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 91,
+      "line_range": [
+        91
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    },
+    {
+      "code": "154             rows = cx.execute(\n155                 f\"\"\"\n156                 SELECT r.*, i.title, i.seller_id, i.state AS item_state\n157                 FROM reservations AS r JOIN items AS i ON i.id = r.item_id\n158                 WHERE {roles[side]} = ? {restriction}\n159                 ORDER BY r.id DESC\n160                 \"\"\",\n161                 args,\n",
+      "col_offset": 20,
+      "end_col_offset": 22,
+      "filename": "D:\\Downloads\\\u8f6f\u5de5_2\\\u5b9e\u9a8c\u56db_\u5de5\u4f5c\u533a\\lab4\\analyze\\baseline\\campus\\trades.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 89,
+        "link": "https://cwe.mitre.org/data/definitions/89.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible SQL injection vector through string-based query construction.",
+      "line_number": 155,
+      "line_range": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.3/plugins/b608_hardcoded_sql_expressions.html",
+      "test_id": "B608",
+      "test_name": "hardcoded_sql_expressions"
+    }
+  ]
+}

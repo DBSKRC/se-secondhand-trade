@@ -1,0 +1,4 @@
+[
+  {"id":"B1","source":"seeded","path":"campus/domain.py","line":92,"rule":"B307","defect":"D1","reason":"eval参数来自商品金额，代码执行风险成立；修复采用金额语法校验及整数分，不采用通用literal_eval替代。"},
+  {"id":"B2","source":"seeded","path":"campus/auth.py","line":11,"rule":"B324","defect":"D2","reason":"MD5用于用户密码，且忽略盐，不是用于非安全校验的合法场景。"}
+]

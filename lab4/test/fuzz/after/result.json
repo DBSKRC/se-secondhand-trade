@@ -1,0 +1,11 @@
+{
+  "crash_found": false,
+  "calls": 500,
+  "seed": 20261215,
+  "range": [
+    0,
+    4096
+  ],
+  "max_examples": 500,
+  "recursion_limit": 1000
+}

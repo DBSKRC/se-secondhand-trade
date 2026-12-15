@@ -126,7 +126,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         size = int(self.headers.get("Content-Length", "0"))
         if not 0 < size <= 36_000_000:
             raise ValueError("invalid body size")
-        data = json.loads(self.rfile.read(size))
+        try:
+            data = json.loads(self.rfile.read(size))
+        except RecursionError as error:
+            raise ValueError("JSON nesting is too deep") from error
         if not isinstance(data, dict):
             raise ValueError("expected object")
         return data

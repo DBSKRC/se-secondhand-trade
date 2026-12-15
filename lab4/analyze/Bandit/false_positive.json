@@ -1,0 +1,5 @@
+[
+  {"id":"B3","source":"seeded","path":"campus/storage.py","line":91,"rule":"B608","reason":"表名先经过固定集合校验，编号使用绑定参数，外部输入不能控制SQL标识符。"},
+  {"id":"B4","source":"seeded","path":"campus/catalog.py","line":284,"rule":"B608","reason":"where由内部固定谓词构成，关键字、价格、分类均通过绑定参数传入；排序采用固定字典。"},
+  {"id":"B5","source":"seeded","path":"campus/analytics.py","line":154,"rule":"B608","reason":"列名来自固定元组，筛选字段值、limit和offset都通过绑定参数传入。"}
+]

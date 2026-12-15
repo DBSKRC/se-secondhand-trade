@@ -1,0 +1,5 @@
+[
+  {"id":"P1","source":"seeded","path":"campus/domain.py","line":92,"rule":"W0123/eval-used","defect":"D1","reason":"金额输入直接交给eval解释；1+1被接受，1/0抛出ZeroDivisionError。"},
+  {"id":"P2","source":"seeded","path":"campus/mobile_api.py","line":302,"rule":"E0602/undefined-variable","defect":"D3","reason":"field没有定义，正常id=7也会抛出NameError。"},
+  {"id":"P3","source":"seeded","path":"campus/auth.py","line":10,"rule":"W0613/unused-argument","defect":"D2","reason":"salt确实被忽略；这是弱化密码散列的间接线索，并非Pylint识别了MD5的密码学风险。"}
+]

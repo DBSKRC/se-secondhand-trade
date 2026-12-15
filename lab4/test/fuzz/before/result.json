@@ -1,0 +1,14 @@
+{
+  "crash_found": true,
+  "calls": 44,
+  "depth": 2997,
+  "bytes": 6001,
+  "exception": "RecursionError",
+  "seed": 20261215,
+  "range": [
+    0,
+    4096
+  ],
+  "max_examples": 500,
+  "recursion_limit": 1000
+}

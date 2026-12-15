@@ -1,0 +1,33 @@
+...............................................................          [100%]
+============================== warnings summary ===============================
+..\..\..\实验三_工作区\lab3\code\.venv\lib\python3.12\site-packages\coverage\core.py:108
+  D:\Downloads\软工_2\实验三_工作区\lab3\code\.venv\lib\python3.12\site-packages\coverage\core.py:108: CoverageWarning: Couldn't import C tracer: No module named 'coverage.tracer' (no-ctracer); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-no-ctracer
+    warn(f"Couldn't import C tracer: {IMPORT_ERROR}", slug="no-ctracer", once=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: D:\Downloads\软工_2\实验四_工作区\lab4\test\results\pytest.xml --
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.9-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+campus\__init__.py          0      0      0      0   100%
+campus\__main__.py         67     67     14      0     0%   3-82
+campus\analytics.py        85     11     24      7    83%   10-11, 13-14, 19, 37, 75-76, 78-79, 139
+campus\auth.py             60      2     14      2    95%   37, 44
+campus\catalog.py         155     45     46      9    66%   42-52, 62, 107, 132-151, 166, 180, 226-237, 262, 264, 266, 305-314, 316-317
+campus\commands.py         19      0      2      0   100%
+campus\domain.py           57      0     10      0   100%
+campus\governance.py       79      5     18      5    90%   50, 78, 95, 105, 169
+campus\interface.py       236     43      8      1    82%   22, 53-60, 74-75, 86-88, 102, 113-114, 118-119, 123-126, 142, 149-152, 156, 160-163, 167-170, 174-177, 181, 185, 189-190, 194, 200, 207, 360-364
+campus\maintenance.py      56      8     10      4    82%   62, 64, 67, 96, 103-105, 117
+campus\mobile.py          158     51     32      8    67%   41-42, 46-49, 57-58, 62-63, 74-75, 83-90, 93-94, 97-98, 100->102, 120-121, 148-149, 174-201, 205
+campus\mobile_api.py      154     26     26      4    82%   119->111, 157-159, 175, 182, 193, 205, 260, 267, 271, 297, 325-332, 336-344
+campus\output.py           52     52     30      0     0%   3-141
+campus\storage.py          65      2      8      2    95%   89, 94
+campus\trades.py          109     21     36      8    79%   21, 38, 42, 47, 72, 95, 147, 165, 171-186
+-------------------------------------------------------------------
+TOTAL                    1352    333    278     50    72%
+Coverage HTML written to dir ../../lab4/test/coverage
+Coverage JSON written to file ../../lab4/test/results/coverage.json
+63 passed, 1 warning in 51.61s

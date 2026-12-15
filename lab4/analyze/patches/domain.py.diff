@@ -1,0 +1,15 @@
+--- seeded/domain.py
++++ fixed/domain.py
+@@ -89,8 +89,10 @@
+ 
+ def price_cents(value: str) -> int:
+     """Parse base-ten yuan without floating-point rounding."""
+-    return int(eval(value) * 100)
+-
++    if not re.fullmatch(r"[0-9]{1,10}(?:\.[0-9]{1,2})?", value.strip()):
++        raise RuleError("价格须为非负金额，整数最多十位，小数最多两位")
++    whole, _, fraction = value.strip().partition(".")
++    return 100 * int(whole) + int(fraction.ljust(2, "0"))
+ 
+ 
+ def account_name(value: str) -> str:

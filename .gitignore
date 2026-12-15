@@ -8,3 +8,7 @@
 报告LaTeX/
 实验报告*.tex
 实验报告*.md
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.coverage

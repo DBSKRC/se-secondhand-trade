@@ -1,0 +1,41 @@
+[
+    {
+        "type": "warning",
+        "module": "campus.auth",
+        "obj": "_hash_password",
+        "line": 10,
+        "column": 29,
+        "endLine": 10,
+        "endColumn": 33,
+        "path": "lab4\\analyze\\seeded\\campus\\auth.py",
+        "symbol": "unused-argument",
+        "message": "Unused argument 'salt'",
+        "message-id": "W0613"
+    },
+    {
+        "type": "warning",
+        "module": "campus.domain",
+        "obj": "price_cents",
+        "line": 92,
+        "column": 15,
+        "endLine": 92,
+        "endColumn": 26,
+        "path": "lab4\\analyze\\seeded\\campus\\domain.py",
+        "symbol": "eval-used",
+        "message": "Use of eval",
+        "message-id": "W0123"
+    },
+    {
+        "type": "error",
+        "module": "campus.mobile_api",
+        "obj": "_integer",
+        "line": 302,
+        "column": 21,
+        "endLine": 302,
+        "endColumn": 26,
+        "path": "lab4\\analyze\\seeded\\campus\\mobile_api.py",
+        "symbol": "undefined-variable",
+        "message": "Undefined variable 'field'",
+        "message-id": "E0602"
+    }
+]
