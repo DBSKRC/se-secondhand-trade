@@ -86,3 +86,22 @@ def test_body_accepts_object():
     request = SimpleNamespace(headers={"Content-Length": str(len(payload))},
                               rfile=io.BytesIO(payload))
     assert mobile.Handler._body(request) == {"title": "教材"}
+
+
+@pytest.mark.parametrize("depth,valid", [(0, True), (127, True),
+                                       (128, False), (4096, False)])
+def test_explicit_depth_boundary(depth, valid):
+    text = '{"x":' + '[' * depth + '0' + ']' * depth + '}'
+    if valid:
+        mobile._check_json_depth(text)
+    else:
+        with pytest.raises(ValueError, match="nesting"):
+            mobile._check_json_depth(text)
+
+
+@pytest.mark.parametrize("value", ['[' * 500, '\\"[{}]\\' * 100])
+def test_brackets_in_strings_do_not_count_as_depth(value):
+    payload = json.dumps({"text": value}).encode()
+    request = SimpleNamespace(headers={"Content-Length": str(len(payload))},
+                              rfile=io.BytesIO(payload))
+    assert mobile.Handler._body(request) == {"text": value}

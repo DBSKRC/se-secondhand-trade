@@ -2,5 +2,5 @@
   {"id":"M1","source":"seeded","path":"campus/domain.py","line":92,"defect":"D1","reason":"表达式金额被接受，除零表达式产生异常。"},
   {"id":"M2","source":"seeded","path":"campus/auth.py","line":11,"defect":"D2","reason":"不同盐相同密码产生同一MD5摘要。"},
   {"id":"M3","source":"seeded","path":"campus/mobile_api.py","line":302,"defect":"D3","reason":"正常字段读取触发NameError。"},
-  {"id":"M4","source":"baseline","path":"campus/mobile.py","line":147,"defect":"D4","reason":"深层JSON引发RecursionError，真实HTTP连接被异常断开。"}
+  {"id":"M4","source":"baseline","path":"campus/mobile.py","line":129,"defect":"D4","reason":"深层JSON引发RecursionError，真实HTTP连接被异常断开。"}
 ]

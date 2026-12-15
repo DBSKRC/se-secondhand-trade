@@ -20,6 +20,28 @@ _STATIC = pathlib.Path(__file__).with_name("mobile_ui")
 _COOKIE = "campus_session"
 
 
+def _check_json_depth(text, limit=128):
+    depth = 0
+    quoted = False
+    escaped = False
+    for character in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                quoted = False
+        elif character == '"':
+            quoted = True
+        elif character in "{[":
+            depth += 1
+            if depth > limit:
+                raise ValueError("JSON nesting is too deep")
+        elif character in "}]":
+            depth -= 1
+
+
 class LocalServer(http.server.ThreadingHTTPServer):
     """Serve the marketplace on this machine or through adb reverse."""
 
@@ -126,8 +148,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         size = int(self.headers.get("Content-Length", "0"))
         if not 0 < size <= 36_000_000:
             raise ValueError("invalid body size")
+        text = self.rfile.read(size).decode("utf-8")
+        _check_json_depth(text)
         try:
-            data = json.loads(self.rfile.read(size))
+            data = json.loads(text)
         except RecursionError as error:
             raise ValueError("JSON nesting is too deep") from error
         if not isinstance(data, dict):
